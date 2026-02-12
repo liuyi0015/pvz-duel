@@ -1048,11 +1048,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7141335993980527369, guid: cd95f1679c221854d908f45d17856925, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 1.48
+      value: 0.81
       objectReference: {fileID: 0}
     - target: {fileID: 7141335993980527369, guid: cd95f1679c221854d908f45d17856925, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.32
+      value: -0.62
       objectReference: {fileID: 0}
     - target: {fileID: 7141335993980527369, guid: cd95f1679c221854d908f45d17856925, type: 3}
       propertyPath: m_LocalPosition.z
@@ -1574,6 +1574,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   sunPoint: 700
   sunPointText: {fileID: 558320661}
+  sunTargetPoint: {fileID: 501169265}
 --- !u!4 &491068117
 Transform:
   m_ObjectHideFlags: 0
@@ -1623,6 +1624,41 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c7fe1b97b59442e591383fcd3b4b275e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!1 &501169265
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 501169266}
+  m_Layer: 5
+  m_Name: SunTargetPoint
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &501169266
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 501169265}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 693993538}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 1}
+  m_AnchorMax: {x: 0, y: 1}
+  m_AnchoredPosition: {x: 56.31021, y: -42}
+  m_SizeDelta: {x: 38.532715, y: 40.318}
+  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &519420028
 GameObject:
   m_ObjectHideFlags: 0
@@ -2140,6 +2176,7 @@ RectTransform:
   - {fileID: 558320663}
   - {fileID: 1429431598}
   - {fileID: 1810021088}
+  - {fileID: 501169266}
   m_Father: {fileID: 587525297}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 1}

@@ -17,6 +17,17 @@ public class Sun : MonoBehaviour
     private SunState _state=SunState.Idle;
 
 
+    void Update()
+    {
+        if (_state != SunState.Idle)
+        {
+            lifeTime -= Time.deltaTime;
+            if (lifeTime <= 0)
+            {
+                Destroy(gameObject);
+            }
+        } 
+    }
     public void JumpTo(Vector3 targetPos, float duration)
     {
         Vector3 centerPos = (transform.position + targetPos) / 2;
@@ -26,21 +37,15 @@ public class Sun : MonoBehaviour
         transform.DOPath(new Vector3[] { transform.position, topPos, targetPos },
             duration, PathType.CatmullRom).SetEase(Ease.OutQuad);//先快后慢
     }
-    private void Update()
-    {
-        if (_state == SunState.Collecting) return;
-        lifeTime -= Time.deltaTime;
-        if (lifeTime <= 0)
-        {
-            Destroy(gameObject);
-        }
-    }
 
     public void Collect()
     {
+        if (_state != SunState.Idle) return;
         print("开始收集");
         _state = SunState.Collecting;
-        transform.DOMove(SunManager.Instance.GetTextPosition(), moveDuration)
+
+        // 4. 让阳光移动到目标位置
+        transform.DOMove(SunManager.Instance.GetTextWorldPositionUnderCamera(), moveDuration)
             .SetEase(Ease.OutQuad).OnComplete(() =>
             {
                 print("获得" + value + "阳光");

@@ -9,6 +9,8 @@ public class SunManager : MonoBehaviour
     public static SunManager Instance { get; private set; }
     public int sunPoint=0;
     public TextMeshProUGUI sunPointText;
+    public GameObject sunTargetPoint;
+    
 
     private void Awake()
     {
@@ -36,10 +38,9 @@ public class SunManager : MonoBehaviour
         updateText();
     }
 
-    public Vector3 GetTextPosition()
+    public Vector3 GetTextWorldPositionUnderCamera()
     {
-        Vector3 worldPos= Camera.main.WorldToScreenPoint(sunPointText.transform.position);
-        print(worldPos);
+        Vector3 worldPos= Camera.main.ScreenToWorldPoint(sunTargetPoint.transform.position);
         worldPos.z = 0;
         return worldPos;
     }
