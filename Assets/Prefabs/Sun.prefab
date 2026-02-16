@@ -13,7 +13,6 @@ GameObject:
   - component: {fileID: 8912658022843025620}
   - component: {fileID: 6279641476178299898}
   - component: {fileID: 4346753576741483156}
-  - component: {fileID: 4879356550374527661}
   m_Layer: 2
   m_Name: Sun
   m_TagString: sun
@@ -159,16 +158,3 @@ CircleCollider2D:
   m_Offset: {x: 0, y: 0}
   serializedVersion: 2
   m_Radius: 0.5
---- !u!114 &4879356550374527661
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1486026611560791356}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 74f7640936cb4f1583727691fcf30581, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  camp: 4

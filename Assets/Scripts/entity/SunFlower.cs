@@ -1,4 +1,5 @@
 
+using System;
 using UnityEngine;
 using Random = UnityEngine.Random;
 
@@ -6,22 +7,15 @@ public class SunFlower : Plant
 {
     private static readonly int Glow = Animator.StringToHash("glow");
     public GameObject sunPrefab;
-    private Animator anim;
+    private Animator _anim;
     public float minJumpDistance;
     public float maxJumpDistance;
     public float produceInterval;
     private float produceTimer=0;
-    void Awake()
+    protected override void Start()
     {
-        anim = GetComponent<Animator>();
-    }
-    void Start()
-    {
-        if (CampUtil.BelongPlayer2(gameObject))
-        {
-            //镜像对称
-            GetComponent<SpriteRenderer>().flipX = true;
-        }
+        base.Start();
+        _anim = GetComponent<Animator>();
     }
     void Update()
     {
@@ -29,7 +23,7 @@ public class SunFlower : Plant
         if (produceTimer >= produceInterval)
         {
             produceTimer = 0;
-            anim.SetTrigger(Glow);
+            _anim.SetTrigger(Glow);
         }
     }
     public void ProduceSun()
@@ -39,6 +33,7 @@ public class SunFlower : Plant
         distance=Random.Range(0, 2)<1?-distance:distance;
         Vector3 pos = transform.position;
         pos.x += distance;
+        pos.x = Math.Clamp(pos.x, -7,7);//限制在屏幕内
         go.GetComponent<Sun>().JumpTo(pos,1f);
     }
 }

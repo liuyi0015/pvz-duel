@@ -5,18 +5,17 @@
     {
         public System.Action<int> OnHealthChanged;
         public int maxHealth = 100;
+        [SerializeField]
         private int currentHealth;
-        public void Start()
+
+        void Awake()
         {
             currentHealth = maxHealth;
         }
+
         public void TakeDamage(int damage)
         {
             currentHealth -= damage;
-            if (currentHealth <= 0)
-            {
-                Destroy(gameObject);
-            }
             OnHealthChanged?.Invoke(currentHealth);
         }
     }

@@ -1,6 +1,5 @@
-using System;
+
 using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public enum ZombieState
@@ -23,20 +22,18 @@ public class Zombie : MonoBehaviour
     public float waitTimeAfterDie=2f;
     public BloodComponent bloodC;
     private Vector2 _moveDirection=Vector2.zero;
-    // Start is called before the first frame update
+
     void Start()
     {
         _rb = GetComponent<Rigidbody2D>();
         _anim = GetComponent<Animator>();
-        if (CampUtil.BelongPlayer2(gameObject))
+        if (CampUtil.IsOwner(gameObject, Camp.Player1))
         {
-            //镜像对称
-            GetComponent<SpriteRenderer>().flipX = false;
-            _moveDirection = Vector2.left;
-        }else if (CampUtil.BelongPlayer1(gameObject))
-        {
-            GetComponent<SpriteRenderer>().flipX = true;
+            transform.localScale = new Vector3(-1, 1, 1);
             _moveDirection =Vector2.right;
+        }else
+        {
+            _moveDirection = Vector2.left;
         }
         bloodC = GetComponent<BloodComponent>();
         bloodC.OnHealthChanged += AfterHealthChanged;
@@ -49,7 +46,7 @@ public class Zombie : MonoBehaviour
             _rb.MovePosition(_rb.position+_moveDirection * (Time.deltaTime * speed));
         }else if (_state == ZombieState.Eat) {
             _eatTimer++;
-            if (_eatTimer > eatInterval)
+            if (_eatTimer >= eatInterval)
             {
                 _eatTarget.TakeDamage(eatDamage);
                 _eatTimer = 0;
@@ -59,21 +56,21 @@ public class Zombie : MonoBehaviour
 
     void OnTriggerEnter2D(Collider2D other)
     {
-        if (other.GetComponent<BloodComponent>() != null&&CampUtil.IsEnemy(gameObject,other.gameObject))
+        if (other.GetComponent<BloodComponent>() != null&&CampUtil.IsEnemy(gameObject, other.gameObject))
         {
             _anim.SetBool(Eating, true);
             _state = ZombieState.Eat;
             _eatTarget = other.GetComponent< BloodComponent>();
             _eatTimer = 0;
         }else if (other.gameObject.CompareTag("sun"))
-        {
-            other.GetComponent<Sun>().Collect();
+        { 
+            other.GetComponent<Sun>().Collect(GetComponent<CampComponent>().camp);
         }
     }
     void OnTriggerExit2D(Collider2D other)
     {
         if (_state == ZombieState.Disable) return;//防止销毁碰撞器时被调用
-        if (other.GetComponent<BloodComponent>() != null&&CampUtil.IsEnemy(gameObject,other.gameObject))
+        if (other.GetComponent<BloodComponent>() != null&&CampUtil.IsEnemy(other.gameObject, gameObject))
         {
             _anim.SetBool(Eating, false);
             _state = ZombieState.Move;

@@ -1,86 +1,104 @@
-using System;
-using System.Collections;
-using System.Collections.Generic;
-using Unity.Netcode;
-using UnityEngine;
-using UnityEngine.Serialization;
-using UnityEngine.UI;
 
-[Serializable]
-public class ItemSprite{
-    public ItemType itemType;
-    public Sprite sprite;//静态图
-}
+using UnityEngine;
+
 
 public class HandManager : MonoBehaviour
 {
     public static HandManager Instance { get; private set; }
     
-    // 映射表
-    public List<ItemSprite> itemSprites;
     // 手持物品的统一模板
     public GameObject handGameObjectPrefab;
-    
-    // 玩家的手部对象
-    private GameObject _handGameObject;
-    private Card _card;
+    //玩家1
+    public CardList cardList1;
+    private GameObject _handGameObject1;
+    private Card _card1;
+    //玩家2
+    public CardList cardList2;
+    private GameObject _handGameObject2;
+    private Card _card2;
     
     
     private void Awake()
     {
         Instance = this;
     }
+    
 
     void Update()
     {
-        // 取消
-        if (Input.GetMouseButtonDown(1) && _handGameObject != null)
+        // 右键取消
+        if (Input.GetMouseButtonDown(1))
         {
-            Destroy(_handGameObject);
-            _handGameObject = null;
-            _card = null;
+            CancelSelect(Camp.Player1);
         }
         
     }
 
-    private Sprite GetItemSprite(ItemType itemType)
-    {
-        foreach (ItemSprite itemSprite in itemSprites)
-        {
-            if (itemSprite.itemType == itemType)
-            {
-                return itemSprite.sprite;
-            }
-        }
-        Debug.LogError("没有找到对应的sprite");
-        return null;
-    }
     
-    
-    public bool SetHandItem(Card card)
+    public bool SetHand1Item(Card card)
     {
-        if (_handGameObject != null) return false;
-        _handGameObject = Instantiate(handGameObjectPrefab, transform);
-        HandItem handItem = _handGameObject.GetComponent<HandItem>();
+        if (_handGameObject1 != null) return false;
+        _handGameObject1 = Instantiate(handGameObjectPrefab, transform);
+        HandItem handItem = _handGameObject1.GetComponent<HandItem>();
         handItem.itemType = card.itemType;
-        _handGameObject.GetComponent<SpriteRenderer>().sprite = GetItemSprite(card.itemType);
-        _card = card;
+        handItem.camp = Camp.Player1;
+        _card1 = card;
         return true;
     }
-    
-    /// <summary>
-    /// 处理单元格点击（玩家1专用）
-    /// </summary>
-    public void OnCellClick(Cell cell)
+
+    public bool SetHand2Item(Card card)
     {
-        if (_handGameObject == null) return;
-        print("use card");
-        _card.Use(cell);
-        print("destroy hand");
-        Destroy(_handGameObject);
-        _handGameObject = null;
-        _card = null;
+        if (_handGameObject2 != null) return false;
+        _handGameObject2 = Instantiate(handGameObjectPrefab, transform);
+        HandItem handItem = _handGameObject2.GetComponent<HandItem>();
+        handItem.itemType = card.itemType;
+        handItem.camp = Camp.Player2;
+        _card2 = card;
+        return true;
     }
+
+    public void Select2Card(int index)
+    {
+        cardList2.cards[index].OnSelect();
+    }
+
+    public void CancelSelect(Camp camp)
+    {
+        if (camp==Camp.Player1&&_handGameObject1 != null)
+        {
+            Destroy(_handGameObject1);
+            _handGameObject1 = null;
+            _card1.OnCancel();
+            _card1 = null;
+        }
+
+        else if (camp == Camp.Player2 && _handGameObject2 != null)
+        {
+            Destroy(_handGameObject2);
+            _handGameObject2 = null;
+            _card2.OnCancel();
+            _card2 = null;
+        }
+    }
+    /// 处理单元格点击（玩家1专用）
+    public void Use1Card(Cell cell)
+    {
+        if (_handGameObject1 == null) return;
+        if (!_card1.Use(cell)) return;
+        Destroy(_handGameObject1);
+        _handGameObject1 = null;
+        _card1 = null;
+    }
+    ///  玩家2专用
+    public void Use2Card(Cell cell)
+    {
+        if (_handGameObject2 == null) return;
+        if (!_card2.Use(cell)) return;
+        Destroy(_handGameObject2);
+        _handGameObject2 = null;
+        _card2 = null;
+    }
+    
     
     
 }

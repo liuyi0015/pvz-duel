@@ -4,36 +4,31 @@ public enum Camp
 {
     Player1,
     Player2,
-    Unattackable1,
-    Unattackable2,
-    Neutral
 }
-
-public class CampComponent:MonoBehaviour
+public class CampComponent: MonoBehaviour
 {
     public Camp camp;
 }
+
 public class CampUtil
 {
-    public static bool IsEnemy(GameObject obj1, GameObject obj2)
+    public static bool IsOwner(GameObject go, Camp camp)
     {
-        Camp camp1 = obj1.GetComponent<CampComponent>().camp;
-        Camp camp2 = obj2.GetComponent<CampComponent>().camp;
-        if(camp1 == Camp.Player1 && camp2 == Camp.Player2 || camp1 == Camp.Player2 && camp2 == Camp.Player1)return true;
-        if(camp1==Camp.Unattackable1&&camp2==Camp.Player2)return true;
-        if(camp1==Camp.Unattackable2&&camp2==Camp.Player1)return true;
-        return false;
+        CampComponent campC = go.GetComponent<CampComponent>();
+        if (campC == null)
+        {
+            return false;
+        }
+        return campC.camp == camp;
     }
-
-    public static bool BelongPlayer1(GameObject  obj)
+    public static bool IsEnemy(GameObject go, GameObject target)
     {
-        Camp camp = obj.GetComponent<CampComponent>().camp;
-        return camp == Camp.Player1||camp == Camp.Unattackable1;
+        CampComponent campC1 = go.GetComponent<CampComponent>();
+        CampComponent campC2 = target.GetComponent<CampComponent>();
+        if (campC1 == null|| campC2 == null)
+        {
+            return false;
+        }
+        return campC1.camp != campC2.camp;
     }
-    public static bool BelongPlayer2(GameObject  obj)
-    {
-        Camp camp = obj.GetComponent<CampComponent>().camp;
-        return camp == Camp.Player2||camp == Camp.Unattackable2;
-    }
-    
 }

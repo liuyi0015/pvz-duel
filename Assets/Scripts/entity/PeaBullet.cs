@@ -11,13 +11,11 @@ public class PeaBullet : MonoBehaviour
     void Start()
     {
         rb = GetComponent<Rigidbody2D>();
-        if (CampUtil.BelongPlayer2(gameObject))
+        if (CampUtil.IsOwner(gameObject, Camp.Player2))
         {
-            //镜像对称
-            GetComponent<SpriteRenderer>().flipX = true;
             _moveDirection = Vector2.left;
         }
-        else if (CampUtil.BelongPlayer1(gameObject))
+        else
         {
             _moveDirection = Vector2.right;
         }
@@ -37,8 +35,7 @@ public class PeaBullet : MonoBehaviour
     }
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if (other.gameObject.GetComponent<BloodComponent>()==null) return;
-        if (CampUtil.IsEnemy(gameObject,other.gameObject))
+        if (other.gameObject.GetComponent<BloodComponent>()&&CampUtil.IsEnemy(gameObject, other.gameObject))
         {
             other.gameObject.GetComponent<BloodComponent>().TakeDamage(damage);
             Destroy(gameObject);

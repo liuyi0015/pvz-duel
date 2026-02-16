@@ -15,12 +15,13 @@ public class PlantCard :Card
     private GameObject cardLight;
     private GameObject cardGrey;
     private Image cardMask;
-    public Plant plant;
+    public Plant plantPrefab;
     public float cdTime;
     private float cdTimer = 0;
     public int needSunPoint;
     void Start()
     {
+        print("PlantCard Start");
         // 自动查找子物体并赋值
         cardLight = transform.Find("CardLight")?.gameObject;
         cardGrey = transform.Find("CardGrey")?.gameObject;
@@ -62,14 +63,14 @@ public class PlantCard :Card
     }
     private void readyUpdate()
     {
-        if (SunManager.Instance.sunPoint < needSunPoint)
+        if (SunManager.Instance.GetSun( camp) < needSunPoint)
         {
             transitionToWaitingSun();
         }
     }
     private void waitingSunUpdate()
     {
-        if(SunManager.Instance.sunPoint>=needSunPoint)
+        if(SunManager.Instance.GetSun( camp)>=needSunPoint)
         {
             transitionToReady();
         }
@@ -99,21 +100,21 @@ public class PlantCard :Card
         cardMask.gameObject.SetActive(true);
     }
 
-    public override void OnClick()
+    public override void OnSelect()
     {
-        print("called override Act");
-        if (SunManager.Instance.sunPoint < needSunPoint) return;
-        base.OnClick();
+        if (SunManager.Instance.GetSun(camp) < needSunPoint) return;
+        base.OnSelect();
     }
 
     public void Cost()
     {
-        SunManager.Instance.SubSunPoint(needSunPoint);
+        SunManager.Instance.SubSunPoint(needSunPoint, camp);
         transitionToCooling();
     }
     public override bool Use(Cell cell)
     {
-        cell.SetPlant(plant, Camp.Player1);
+        if (cell.Isplanted()) return false;
+        cell.SetPlant(plantPrefab, camp);
         Cost();
         return base.Use(cell);
     }

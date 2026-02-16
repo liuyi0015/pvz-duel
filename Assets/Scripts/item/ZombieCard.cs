@@ -6,7 +6,7 @@ public class ZombieCard : Card
     public Zombie zombiePrefab;
     public override bool Use(Cell cell)
     {
-        cell.SummonZombie(zombiePrefab, Camp.Player1);
+        cell.SummonZombie(zombiePrefab,camp);
         return base.Use(cell);
     }
 }

@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 8127711326357498255}
   - component: {fileID: 7594262019043662491}
   - component: {fileID: -5502284590272314063}
-  - component: {fileID: -5666750919678905621}
+  - component: {fileID: -7455393226956538657}
   m_Layer: 2
   m_Name: Sunflower
   m_TagString: Plant
@@ -184,7 +184,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   maxHealth: 100
---- !u!114 &-5666750919678905621
+--- !u!114 &-7455393226956538657
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -193,7 +193,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 7379439410367131320}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 74f7640936cb4f1583727691fcf30581, type: 3}
+  m_Script: {fileID: 11500000, guid: 84ca662c792e45aca0a3dd288ec273c4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   camp: 0

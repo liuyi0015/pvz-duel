@@ -1,19 +1,35 @@
-using System.Collections;
-using System.Collections.Generic;
+
 using UnityEngine;
 using UnityEngine.UI;
 
 public class Card : MonoBehaviour
 {
     public ItemType itemType;
-    public Camp camp;//在CardList赋值
+    public Camp camp;
+    private InputType _inputType;
     
-    public virtual void OnClick()
+    public void Init(Camp camp, InputType inputType)
     {
-        if (camp != Camp.Player1) return;//对手的牌不能点击
+        this.camp = camp;
+        _inputType = inputType;
+    }
+    public virtual void OnSelect()
+    {
         Outline outline= GetComponentInChildren<Outline>();
-        if(outline) outline.enabled = true;
-        HandManager.Instance.SetHandItem(this);
+        if(outline) outline.enabled = true;                                                                                                                             
+        if(camp==Camp.Player1)HandManager.Instance.SetHand1Item(this);
+        if(camp==Camp.Player2)HandManager.Instance.SetHand2Item(this);
+    }
+    public virtual void OnCancel()
+    {
+        Outline outline= GetComponentInChildren<Outline>();
+        if(outline) outline.enabled = false;
+    }
+
+    public void OnClick()
+    {
+        //默认玩家1用鼠标，阻止玩家1选玩家2的卡
+        if(camp==Camp.Player1) OnSelect();
     }
     
     public virtual bool Use(Cell cell)
@@ -22,4 +38,5 @@ public class Card : MonoBehaviour
         if(outline) outline.enabled = false;
         return true;
     }
+
 }

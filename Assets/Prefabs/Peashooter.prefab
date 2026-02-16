@@ -45,7 +45,7 @@ GameObject:
   - component: {fileID: 4005275371735597073}
   - component: {fileID: 7454173226176505177}
   - component: {fileID: 7708237641217074506}
-  - component: {fileID: 1305195576143505669}
+  - component: {fileID: -4289046055937209112}
   m_Layer: 2
   m_Name: Peashooter
   m_TagString: Plant
@@ -215,7 +215,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   maxHealth: 100
---- !u!114 &1305195576143505669
+--- !u!114 &-4289046055937209112
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -224,7 +224,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 6936602504107264827}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 74f7640936cb4f1583727691fcf30581, type: 3}
+  m_Script: {fileID: 11500000, guid: 84ca662c792e45aca0a3dd288ec273c4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   camp: 0
